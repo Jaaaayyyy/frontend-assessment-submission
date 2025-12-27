@@ -1,0 +1,181 @@
+/* Base page layout */
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  font-family:
+    Segoe UI,
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+.state-container {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.error {
+  color: red;
+}
+
+.product {
+  width: 100%;
+  max-width: 85vw;
+  border: 1px solid #e6e6e6;
+  border-radius: 14px;
+  background: #fff;
+  padding: 14px;
+  display: flex;
+  gap: 12px;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    border-color 120ms ease;
+}
+
+.product:hover {
+  transform: translateY(-2px);
+  border-color: #d6d6d6;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.product-img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  background: #fafafa;
+  border-radius: 12px;
+  border: 1px solid #eee;
+  padding: 8px;
+  flex: 0 0 auto;
+}
+
+.product-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.product-title {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.3;
+  overflow: hidden;
+}
+
+.product-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid #eee;
+  background: #f8f8f8;
+}
+
+.product-price {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.product-reviews {
+  font-size: 12px;
+  color: #666;
+}
+.landingpage-upper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 18px 0px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+
+.dropdowns {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+}
+.dropdown {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dropdown-label {
+  font-size: 15px;
+  color: #555;
+}
+
+.dropdown-select {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+  min-width: 100px;
+  outline: none;
+}
+
+.dropdown-select:focus {
+  border-color: #999;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .page-title {
+    text-align: center;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .dropdowns {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .dropdown {
+    width: 100%;
+  }
+
+  .dropdown-select {
+    max-width: 240px;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .dropdown-label {
+    font-size: 14px;
+    margin-left: 30px;
+  }
+}
+
+@media (max-width: 420px) {
+  .dropdown-select {
+    max-width: 100px;
+    padding: 4px 4px;
+    font-size: 12px;
+  }
+}

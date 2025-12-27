@@ -1,0 +1,39 @@
+.navbar {
+  top: 0;
+  background-color: black;
+  width: 100vw;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0px 20px;
+}
+
+.nav-icon {
+  color: white;
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+}
+.cart-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.cart-badge {
+  position: absolute;
+  bottom: 17px;
+  left: 10px;
+
+  min-width: 18px;
+  height: 18px;
+  padding: 0 6px;
+
+  border-radius: 50%;
+  background-color: red;
+
+  font-size: 12px;
+  text-align: center;
+  font-weight: 600;
+}

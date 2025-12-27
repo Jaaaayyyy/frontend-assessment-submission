@@ -1,0 +1,419 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: rgb(247, 248, 249);
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* General side effects for better user experience */
+.searchbar input {
+  cursor: text;
+}
+
+.card:hover {
+  background-color: rgb(247, 248, 249);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* For all screens above 1024 */
+.topbar {
+  height: 80px;
+  background: white;
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  padding: 0 90px 0 80px;
+}
+
+.topbar input {
+  border: none;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+}
+
+.searchbar {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  border-left: 3px solid rgb(247, 248, 249);
+  padding-left: 20px;
+}
+
+.search-icon {
+  width: 32px;
+  height: 32px;
+  color: rgb(197, 202, 205);
+}
+
+.searchbar input {
+  flex: 1;
+  padding-left: 16px;
+  outline: none;
+  background: transparent;
+  font-size: 18px;
+  line-height: 22px;
+  color: rgb(0, 0, 0);
+}
+
+.searchbar input::placeholder {
+  color: rgb(197, 202, 205);
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.avatar-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.user p {
+  margin: 0;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 22px;
+  color: #4b5563;
+}
+
+.col {
+  display: flex;
+  gap: 50px;
+  padding: 30px 80px 50px 90px;
+  font-weight: bold;
+}
+
+.kanban-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.col-header {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 550;
+}
+
+.card {
+  height: 190px;
+  background: white;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.card-title {
+  font-size: 18px;
+  margin: 0 0 25px;
+  color: rgb(100, 102, 120);
+}
+
+.card-desc {
+  margin: 0;
+  flex: 1;
+  overflow: hidden;
+  font-weight: 100;
+  color: rgb(171, 172, 182);
+}
+
+.user p,
+.card-desc {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.card-meta {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.date {
+  margin: 0;
+  font-weight: 400;
+}
+
+.done-due {
+  color: rgb(180, 187, 200);
+}
+
+.todo-today-due {
+  color: rgb(145, 90, 255);
+}
+
+.backlog-expired-due {
+  color: rgb(239, 44, 64);
+}
+
+.todo-upcoming-due {
+  color: rgb(82, 217, 114);
+}
+
+/* To prevent page from breaking */
+
+@media (max-width: 1024px) {
+  .topbar {
+    padding: 0 48px;
+    gap: 32px;
+  }
+
+  .searchbar {
+    padding-left: 16px;
+  }
+
+  .col {
+    padding: 32px 48px 40px;
+    gap: 32px;
+  }
+
+  .col-header {
+    font-size: 28px;
+  }
+
+  .searchbar input {
+    font-size: 16px;
+  }
+
+  .logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .search-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .avatar-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .user p {
+    font-size: 16px;
+  }
+
+  .card-title {
+    font-size: 15px;
+    margin: 12px 0 20px;
+  }
+
+  .card-desc {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .card-meta {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    height: 72px;
+    padding: 0 24px;
+    gap: 20px;
+  }
+
+  .searchbar {
+    border-left: 0;
+    padding-left: 12px;
+  }
+
+  .col {
+    padding: 24px;
+    gap: 24px;
+  }
+
+  .col-header {
+    font-size: 24px;
+  }
+
+  .card {
+    height: 180px;
+    padding: 12px;
+  }
+
+  .card-title {
+    margin: 0 0 16px;
+  }
+
+  .logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .search-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .avatar-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .user {
+    gap: 10px;
+  }
+
+  .user p {
+    font-size: 15px;
+  }
+
+  .searchbar input {
+    font-size: 15px;
+    line-height: 20px;
+    padding-left: 12px;
+  }
+
+  .card-meta {
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    height: auto;
+    padding: 12px 16px;
+    gap: 12px;
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
+  .searchbar {
+    flex: 1 1 auto;
+    height: 40px;
+    padding-left: 10px;
+    min-width: 0;
+  }
+
+  .col {
+    flex-direction: column;
+    padding: 16px;
+    gap: 18px;
+  }
+
+  .kanban-column {
+    gap: 16px;
+  }
+
+  .col-header {
+    font-size: 22px;
+  }
+
+  .card {
+    height: auto;
+    min-height: 160px;
+  }
+
+  .logo {
+    width: 34px;
+    height: 34px;
+  }
+
+  .search-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .avatar-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .user p {
+    font-size: 14px;
+  }
+
+  .searchbar input {
+    font-size: 14px;
+  }
+
+  .card-meta {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    padding: 10px 12px;
+  }
+  .avatar p {
+    font-size: 13px;
+  }
+  .searchbar {
+    height: 38px;
+  }
+
+  .col {
+    padding: 12px;
+    gap: 14px;
+  }
+
+  .col-header {
+    font-size: 20px;
+  }
+
+  .card {
+    padding: 10px;
+    min-height: 150px;
+  }
+
+  .card-title {
+    font-size: 14px;
+  }
+
+  .card-desc {
+    font-size: 13px;
+  }
+
+  .logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .search-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .avatar-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .user p {
+    font-size: 13px;
+  }
+
+  .searchbar input {
+    font-size: 13px;
+    padding-left: 10px;
+  }
+
+  .card-meta {
+    font-size: 11.5px;
+  }
+}
